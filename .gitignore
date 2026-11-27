@@ -1,0 +1,25 @@
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Node/Frontend
+node_modules/
+dist/
+build/
+.env
+
+# Backend secrets
+application-local.yml
+application-secret.yml
+.env
+.env.*
+!.env.example
+
+# Java / Maven build outputs
+HELP.md
+target/
+out/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/

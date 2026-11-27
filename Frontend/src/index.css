@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #e7edf2;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cool blue-gray canvas makes white cards and content panels easier to distinguish. */
+.site-background {
+  background-color: #e9f0f4;
+  background-image:
+    radial-gradient(circle at 8% 5%, rgba(212, 175, 55, 0.06), transparent 28rem),
+    radial-gradient(circle at 92% 18%, rgba(71, 85, 105, 0.14), transparent 32rem);
+  background-attachment: fixed;
+}
+
+.site-background > .bg-slate-50,
+.site-background > .bg-gray-50 {
+  background-color: transparent;
+}
+
+.admin-background {
+  background-color: #e5ebf1;
+  background-image: linear-gradient(135deg, rgba(248, 250, 252, 0.72), rgba(203, 213, 225, 0.42));
+}
+
+.admin-background > .bg-slate-50,
+.admin-background > .bg-gray-50 {
+  background-color: transparent;
+}
+
+@layer base {
+  .admin-theme {
+    --radius-ui: 4px;
+    --radius-btn: 6px;
+  }
+  .public-theme {
+    --radius-ui: 8px;
+    --radius-btn: 8px;
+  }
+}

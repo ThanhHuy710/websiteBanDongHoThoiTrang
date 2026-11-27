@@ -1,0 +1,81 @@
+HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY DỰ ÁN
+========================================
+
+A. YÊU CẦU MÔI TRƯỜNG (PREREQUISITES)
+----------------------------------------
+1. Backend: 
+   - JDK 21 (Java Development Kit 21).
+   - Maven (được tích hợp sẵn trong thư mục).
+2. CSDL & Phân quyền: 
+   - MySQL Server.
+   - Keycloak (Có thể cài trực tiếp hoặc chạy qua Docker).
+3. Frontend: 
+   - Node.js (phiên bản LTS mới nhất).
+4. AI Lọc Bình Luận:
+   - Python 3.9 trở lên.
+
+========================================
+
+B. CÀI ĐẶT CƠ SỞ DỮ LIỆU (MYSQL)
+----------------------------------------
+1. Mở công cụ quản lý MySQL của bạn (MySQL Workbench, XAMPP, DataGrip...).
+2. Tạo một Database trống (VD: `watchsaleswebsite`).
+3. Import file dữ liệu đã được xuất sẵn tại đường dẫn: 
+   `Db/watchsaleswebsite.sql`
+
+========================================
+
+C. CÀI ĐẶT VÀ CHẠY KEYCLOAK (QUẢN LÝ TÀI KHOẢN)
+----------------------------------------
+(Nếu dự án bắt buộc phải đăng nhập để dùng)
+1. Tải và chạy Keycloak (khuyến nghị dùng Docker hoặc tải bản nén từ web Keycloak).
+2. Truy cập vào trang quản trị của Keycloak (thường là http://localhost:8080/admin).
+3. Đăng nhập bằng tài khoản admin của Keycloak.
+4. Bấm "Create Realm" -> chọn "Browse" để tải lên file export Realm (file `.json`) nằm trong thư mục Backend (hoặc thư mục chứa export Keycloak).
+5. Sau khi import, Keycloak sẽ có sẵn cấu hình và các Client cho ứng dụng.
+
+========================================
+
+D. CÀI ĐẶT VÀ CHẠY MODULE AI (LỌC BÌNH LUẬN)
+----------------------------------------
+1. Mở Terminal / PowerShell mới.
+2. Di chuyển vào thư mục AI:
+   cd AI-LocBinhLuan
+3. Cài đặt các thư viện Python (bắt buộc chạy 1 lần):
+   pip install -r requirements.txt
+4. Khởi động Server AI:
+   python api_ai.py
+(Mặc định module này sẽ chạy ở cổng được cấu hình trong code, thường là 5000).
+
+========================================
+
+E. CÁC BƯỚC CHẠY BACKEND (SPRING BOOT)
+----------------------------------------
+1. Mở Terminal mới hoặc mở bằng IDE (IntelliJ, Eclipse...).
+2. Cấu hình cơ sở dữ liệu:
+   - Mở file: Backend/src/main/resources/application.yml (hoặc properties).
+   - Đảm bảo tên Database, username, password và port của MySQL là chính xác.
+   - Kiểm tra đường dẫn Keycloak trong file cấu hình để khớp với cổng Keycloak đang chạy.
+3. Di chuyển vào thư mục Backend: 
+   cd Backend
+4. Chạy lệnh khởi động:
+   - Trên Windows: .\mvnw.cmd spring-boot:run
+   - Trên Mac/Linux: ./mvnw spring-boot:run
+
+========================================
+
+F. CÁC BƯỚC CHẠY FRONTEND (REACT / VITE)
+----------------------------------------
+Lưu ý: Bạn bắt buộc phải chạy lệnh tải thư viện (npm install) ở lần chạy đầu tiên.
+
+1. Mở một terminal mới (không đóng terminal của AI và Backend).
+2. Di chuyển vào thư mục Frontend:
+   cd Frontend
+3. Tải các gói thư viện (chỉ làm 1 lần):
+   npm install
+4. Khởi động dự án Frontend:
+   npm run dev
+5. Mở link được hiển thị (thường là http://localhost:5173) trên trình duyệt để trải nghiệm trang web.
+
+========================================
+
